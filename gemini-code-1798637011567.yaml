@@ -1,0 +1,18 @@
+image:
+  width: 1080
+  height: 1080
+  format: "PNG"
+  logo_path: "logo.png"
+  font_path: "NotoSansDevanagari-Bold.ttf"
+  headline_font_size: 56
+  brand_color: "#DC143C" # Crimson accent bar
+  background_color: "#111827" # Fallback only if no photo is found
+  text_color: "#FFFFFF"
+  padding: 64
+  show_date: true
+
+  # Relevant article image settings
+  use_article_image: true
+  fallback_to_og_image: true # Scrapes og:image if RSS doesn't include a photo
+  min_image_width: 400       # Skips tiny icons/thumbnails
+  overlay_opacity: 0.72      # Dark gradient strength behind headline

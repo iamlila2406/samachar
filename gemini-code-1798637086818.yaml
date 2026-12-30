@@ -1,0 +1,58 @@
+page:
+  name: "Hami Nepali"
+  language: "ne" # ne, hi, or en
+  timezone: "Asia/Kathmandu"
+
+image:
+  width: 1080
+  height: 1080
+  format: "PNG"
+  logo_path: "logo.png"
+  font_path: "NotoSansDevanagari-Bold.ttf"
+  headline_font_size: 56
+  brand_color: "#DC143C" # Crimson accent bar
+  background_color: "#111827" # Fallback only if no photo is found
+  text_color: "#FFFFFF"
+  padding: 64
+  show_date: true
+
+  # Relevant article image settings
+  use_article_image: true
+  fallback_to_og_image: true # Scrapes og:image if RSS doesn't include a photo
+  min_image_width: 400       # Skips tiny icons/thumbnails
+  overlay_opacity: 0.75      # Dark gradient strength behind headline
+
+  # Source attribution for safer monetization
+  show_source_credit: true
+  source_credit_prefix: "Source / Photo: "
+  source_font_size: 24
+  source_color: "#D1D5DB" # Soft light gray
+
+gemini:
+  model: "gemini-2.5-flash"
+  max_headline_chars: 110
+  max_caption_words: 120
+  tone: "Neutral, punchy breaking news summary with 3-5 relevant hashtags"
+
+posting:
+  max_posts_per_run: 1
+  min_minutes_between_posts: 60
+  dedupe_file: "posted.json"
+  include_source_in_caption: true # Adds "Source: <Feed Name>" at the bottom of the caption
+  dry_run: false # Set to true for your first local test
+
+feeds:
+  - name: "Onlinekhabar"
+    url: "https://www.onlinekhabar.com/feed"
+  - name: "Setopati"
+    url: "https://www.setopati.com/feed"
+  - name: "Kathmandu Post"
+    url: "https://kathmandupost.com/rss"
+
+filters:
+  include_keywords: [] # Leave empty to allow all breaking news
+  exclude_keywords:
+    - "sponsored"
+    - "advertisement"
+    - "horoscope"
+    - "राशिफल"
