@@ -29,7 +29,7 @@ image:
   source_color: "#D1D5DB" # Soft light gray
 
 gemini:
-  model: "gemini-2.5-flash"
+  model: "gemini-3.5-flash-lite"
   max_headline_chars: 110
   max_caption_words: 120
   tone: "Neutral, punchy breaking news summary with 3-5 relevant hashtags"
