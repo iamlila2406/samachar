@@ -1,0 +1,46 @@
+name: Hami Nepali News Agent
+
+on:
+  schedule:
+    # Runs every 2 hours (UTC).
+    - cron: "0 */2 * * *"
+  workflow_dispatch: # Allows manual test runs from the Actions tab
+
+permissions:
+  contents: write # Required to commit updated posted.json back to the repo
+
+jobs:
+  post-news:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run news agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+        run: python news_agent.py
+
+      - name: Commit updated posted.json
+        run: |
+          if [ -n "$(git status --porcelain posted.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add posted.json
+            git commit -m "chore: update posted.json"
+            git push
+          else
+            echo "No new posts to record."
+          fi
